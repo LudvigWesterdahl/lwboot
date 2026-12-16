@@ -1,0 +1,78 @@
+#!/bin/sh
+
+installer_name="rtw89_8852ce"
+installer_description="Configures rtw89_8852ce."
+installer_link="-"
+
+pacman_pkg="core/rtw89_8852ce"
+
+inst_help() {
+    htitle "${installer_name}"
+    hdesc
+    htext "${installer_description}"
+    htext
+    htext "Fixes wifi dropped due to power management mode"
+    htext ""
+    htext "\$ journalctl -k -g rtw89_8852ce --follow"
+    htext "Dec 16 20:04:22 archlinux kernel: rtw89_8852ce 0000:02:00.0: [ERR]fw PC = 0x20150b6a"
+    htext "Dec 16 20:04:22 archlinux kernel: rtw89_8852ce 0000:02:00.0: [ERR]fw PC = 0x20150b6a"
+    htext "Dec 16 20:04:22 archlinux kernel: rtw89_8852ce 0000:02:00.0: [ERR]fw PC = 0x20150b6a"
+    htext "Dec 16 20:04:22 archlinux kernel: rtw89_8852ce 0000:02:00.0: [ERR]fw PC = 0x20150b6a"
+    htext "Dec 16 20:04:22 archlinux kernel: rtw89_8852ce 0000:02:00.0: SER catches error: 0x4000"
+    htext "Dec 16 20:04:22 archlinux kernel: rtw89_8852ce 0000:02:00.0: firmware failed to ack for leaving ps mode"
+    htext "Dec 16 20:04:22 archlinux kernel: rtw89_8852ce 0000:02:00.0: SER catches error: 0x4000"
+    htext "Dec 16 20:04:22 archlinux kernel: rtw89_8852ce 0000:02:00.0: c2h reg timeout"
+    htext "Dec 16 20:04:22 archlinux kernel: rtw89_8852ce 0000:02:00.0: rtw89: failed to leave lps state"
+    htext "Dec 16 20:04:22 archlinux kernel: rtw89_8852ce 0000:02:00.0: FW status = 0x1f001228"
+    htext "Dec 16 20:04:22 archlinux kernel: rtw89_8852ce 0000:02:00.0: FW BADADDR = 0x0"
+    htext "Dec 16 20:04:22 archlinux kernel: rtw89_8852ce 0000:02:00.0: FW EPC/RA = 0x20148bb2"
+    htext "Dec 16 20:04:22 archlinux kernel: rtw89_8852ce 0000:02:00.0: FW MISC = 0x0"
+    htext "Dec 16 20:04:22 archlinux kernel: rtw89_8852ce 0000:02:00.0: R_AX_HALT_C2H = 0x30000036"
+    htext "Dec 16 20:04:22 archlinux kernel: rtw89_8852ce 0000:02:00.0: R_AX_HALT_C2H_CTRL = 0x0"
+    htext "Dec 16 20:04:22 archlinux kernel: rtw89_8852ce 0000:02:00.0: R_AX_HALT_H2C = 0x0"
+    htext "Dec 16 20:04:22 archlinux kernel: rtw89_8852ce 0000:02:00.0: R_AX_HALT_H2C_CTRL = 0x0"
+    htext "Dec 16 20:04:22 archlinux kernel: rtw89_8852ce 0000:02:00.0: R_AX_SER_DBG_INFO = 0x0"
+    husage
+    htext "-"
+    hexamples
+    htext "Verify that power management mode is off"
+    htext "sudo iwconfig wlan0"
+    htext
+    htext "Follow logs for the driver"
+    htext "\$ journalctl -k -g rtw89_8852ce --follow"
+    hseealso
+    htext "${installer_link}"
+}
+
+inst_is_installed() {
+    return 0
+}
+
+inst_can_install() {
+    return 0
+}
+
+inst_install() {
+    file_config="rtw89.conf"
+    filepath_src="config/rtw898852ce/${file_config}"
+    filepath_dst="/etc/modprobe.d/${file_config}"
+
+    if [ -e "${filepath_dst}" ] && cmp -s "${filepath_src}" "${filepath_dst}"; then
+        echo "skipped copying same file ${filepath_dst}"
+    else
+        cp_bak "${filepath_dst}"
+        sudo cp -v "${filepath_src}" "${filepath_dst}"
+    fi
+}
+
+inst_can_install_manual() {
+    return 1
+}
+
+inst_install_manual() {
+    return 1
+}
+
+inst_uninstall() {
+    return 0
+}
