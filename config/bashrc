@@ -66,6 +66,7 @@ alias postmand="setsid -f postman >>\"\${HOME}/.local/share/postmand-postman.log
 alias vlcd="setsid -f vlc >>\"\${HOME}/.local/share/vlcd-vlc.log\" 2>&1"
 alias slackd="setsid -f slack >>\"\${HOME}/.local/share/slackd-slack.log\" 2>&1"
 alias dbeaverd="setsid -f dbeaver >>\"\${HOME}/.local/share/dbeaverd-dbeaver.log\" 2>&1"
+alias groklss="jq -r \".info.cwd\" ~/.grok/sessions/*/*/summary.json 2>/dev/null | sort | uniq -c | sort -n"
 
 # ============================
 # ===   helper functions   ===
