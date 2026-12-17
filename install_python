@@ -4,7 +4,6 @@ installer_name="python"
 installer_description="Installs python, documentation and uv."
 installer_link="https://wiki.archlinux.org/title/Python"
 
-
 pacman_pkg1="core/python"
 pacman_pkg2="extra/python-docs"
 pacman_pkg3="extra/uv"

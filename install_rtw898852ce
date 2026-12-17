@@ -4,8 +4,6 @@ installer_name="rtw89_8852ce"
 installer_description="Configures rtw89_8852ce."
 installer_link="-"
 
-pacman_pkg="core/rtw89_8852ce"
-
 inst_help() {
     htitle "${installer_name}"
     hdesc

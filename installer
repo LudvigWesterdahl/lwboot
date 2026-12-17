@@ -176,7 +176,7 @@ run_install install_hexyl
 run_install install_tealdeer
 run_install install_clang
 run_install install_pacmancontrib
-# run_install install_intellij
+run_install install_intellij
 run_install install_postman
 run_install install_vlc
 run_install install_mullvad
@@ -210,8 +210,9 @@ run_install install_gucharmap
 run_install install_d2
 run_install install_grokbuild
 run_install install_python
-run_install install_rtw898852ce
 run_install install_scripts
+run_install install_rtw898852ce
+run_install install_rust
 
 # Keep as last
 run_install install_linuxgroups

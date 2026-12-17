@@ -214,7 +214,7 @@ inst_install() {
     cp -v "${nvim_src}/init.lua" "${nvim_dst}/init.lua"
 
     # lua
-    cp -vr "${nvim_src}/lua/"* "${nvim_dst}/lua"
+    cp -vR "${nvim_src}/lua/"* "${nvim_dst}/lua"
 
     # queries c
     mkdir "${nvim_dst}/queries/c" 2>/dev/null

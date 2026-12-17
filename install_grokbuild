@@ -45,7 +45,7 @@ inst_install() {
     mv_bak "${config_file_dst}"
     cp -v "${config_file_src}" "${config_file_dst}"
 
-    cp -vr "${dir_src}/skills" "${dir_dst}"
+    cp -vR "${dir_src}/skills" "${dir_dst}"
 
     return 0
 }
