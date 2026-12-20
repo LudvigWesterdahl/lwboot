@@ -165,7 +165,7 @@ vim.api.nvim_create_user_command("JdtlsOrganizeImportsAll", function(a)
         end, 50)
 
         applied = false
-        require("jdtls").organize_imports() -- <- the stock call
+        require("jdtls").organize_imports()
         if not vim.wait(timeout, function()
             return applied
         end, 10) then

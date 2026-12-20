@@ -27,13 +27,22 @@ vim.lsp.start({
     capabilities = vim.lsp.protocol.make_client_capabilities(),
 })
 
+-- NOTE: quickfix because it doesn't have "source.organizeImports"
 local opts = { buffer = true, silent = true }
 vim.keymap.set("n", "<leader>oi", function()
+    local last = vim.api.nvim_buf_line_count(0)
     vim.lsp.buf.code_action({
         context = {
-            only = { "source.organizeImports" },
+            only = { "quickfix" },
             diagnostics = {},
         },
+        range = {
+            ["start"] = { 1, 0 },
+            ["end"] = { last, 0 },
+        },
+        filter = function(action)
+            return action.title == "Remove all unused imports"
+        end,
         apply = true,
     })
 end, opts)
