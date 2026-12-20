@@ -56,8 +56,8 @@
 ; ====================
 ; lw_string
 ; ====================
-(character_literal)  @lw_string (#set! priority 90)
-(string_literal)  @lw_string (#set! priority 90)
+(character_literal) @lw_string (#set! priority 90)
+(string_literal) @lw_string (#set! priority 90)
 
 ; ====================
 ; lw_null

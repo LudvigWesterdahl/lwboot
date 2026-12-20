@@ -490,6 +490,7 @@ local parsers = {
     "c",
     "java",
     "python",
+    "rust",
 }
 local parsers_set = {}
 for _, lang in ipairs(parsers) do
@@ -612,7 +613,7 @@ require("vim._core.ui2").enable({
         -- Options related to message window.
         pager = {
             -- Maximum height.
-            height = 1,
+            height = 0.5,
         },
     },
 })
@@ -1412,6 +1413,7 @@ require("lazy").setup({
                     bash = { "shfmt_bash" },
                     d2 = { "d2_fmt" },
                     python = { "ruff_format" },
+                    rust = { "rustfmt_format" },
                 },
                 formatters = {
                     intellij = {
@@ -1478,6 +1480,10 @@ require("lazy").setup({
                             "$FILENAME",
                             "-",
                         },
+                    },
+                    rustfmt_format = {
+                        command = "rustfmt",
+                        args = { "--emit", "stdout", "--edition", "2024" },
                     },
                 },
             })

@@ -152,6 +152,30 @@ handle_tree_sitter_python() {
     return 0
 }
 
+handle_tree_sitter_rust() {
+    repo="https://github.com/tree-sitter/tree-sitter-rust"
+    dest_dir="${HOME}/Documents/tree-sitter-rust"
+    so_file="${dest_dir}/libtree-sitter-rust.so"
+
+    if [ -f "${so_file}" ]; then
+        echo "handle_tree_sitter_rust: skipping file ${so_file} exists"
+        return 0
+    fi
+
+    git_clone_pull "${repo}" "${dest_dir}"
+
+    make -C "${dest_dir}" 1>/dev/null
+
+    if [ ! -f "${so_file}" ]; then
+        echo "make failed missing ${so_file}"
+        return 0
+    fi
+
+    cp_parser "${so_file}" rust
+
+    return 0
+}
+
 inst_help() {
     htitle "${installer_name}"
     hdesc
@@ -170,6 +194,9 @@ inst_help() {
     htext "rm -rf ~/.local/share/nvim"
     htext "rm -rf ~/.local/state/nvim"
     htext "rm -rf ~/.cache/nvim"
+    htext
+    htext "Update plugins"
+    htext ":Lazy update"
     htext
     htext "Java Debug Server repository"
     htext "https://github.com/microsoft/java-debug"
@@ -231,6 +258,10 @@ inst_install() {
     # queries python
     mkdir "${nvim_dst}/queries/python" 2>/dev/null
     cp -v "${nvim_src}/queries/python/highlights.scm" "${nvim_dst}/queries/python/highlights.scm"
+    
+    # queries rust
+    mkdir "${nvim_dst}/queries/rust" 2>/dev/null
+    cp -v "${nvim_src}/queries/rust/highlights.scm" "${nvim_dst}/queries/rust/highlights.scm"
 
     # ftplugin(s)
     cp -v "${nvim_src}/after/ftplugin/"* "${nvim_dst}/after/ftplugin"
@@ -253,6 +284,7 @@ inst_install() {
     handle_tree_sitter_java
     handle_tree_sitter_bash
     handle_tree_sitter_python
+    handle_tree_sitter_rust
 
     handle_java_debug
 

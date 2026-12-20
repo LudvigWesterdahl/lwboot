@@ -274,10 +274,6 @@ M.setup = function()
     any("@lsp.typemod.typeParameter.declaration.java", { link = "@lw_function_declaration" })
     any("@lsp.typemod.typeParameter.typeArgument.java", { link = "@lw_function_declaration" })
     any("LSP_CODE", { link = "LINK_TO" })
-    any("LSP_CODE", { link = "LINK_TO" })
-    any("LSP_CODE", { link = "LINK_TO" })
-    any("LSP_CODE", { link = "LINK_TO" })
-    any("LSP_CODE", { link = "LINK_TO" })
 
     -- Language: python
     any("@lwpython_import_ref", { fg = c.cursor })
@@ -288,6 +284,33 @@ M.setup = function()
     -- LSP: python
     -- any("@lsp.type.decorator.python", { link = "@lwpython_decorator" })
     any("@lsp.type.number.python", { link = "@lw_literal" })
+    any("LSP_CODE", { link = "LINK_TO" })
+
+    -- Language: rust
+    any("@lwrust_import_asterisk", { fg = yellow2, bold = true })
+    any("@lwrust_import_keyword", { link = "@lw_keyword" })
+    any("@lwrust_attribute_inner", { fg = yellow2, bold = false })
+    any("@lwrust_attribute_outer", { fg = yellow2, bold = false })
+    any("@lwrust_field_ref", { fg = magenta1, bold = false })
+    any("@lwrust_lifetime_identifier", { link = "@lw_function_declaration" })
+    any("CODE_CODE", { link = "LINK_TO" })
+
+    -- LSP: rust
+    any("@lsp.type.variable.rust", { fg = c.cursor })
+    any("@lsp.type.keyword.rust", {})
+    any("@lsp.type.property.rust", { link = "@lwrust_field_ref" })
+    any("@lsp.type.enumMember.rust", { link = "@lwrust_field_ref" })
+    any("@lsp.type.escapeSequence.rust", {})
+    any("@lsp.type.builtinAttribute.rust", {})
+    any("@lsp.mod.attribute.rust", {})
+    any("@lsp.typemod.builtinAttribute.attribute.rust", {})
+    any("@lsp.type.number.rust", {})
+    any("@lsp.type.string.rust", {})
+    any("@lsp.type.character.rust", {})
+    any("@lsp.type.boolean.rust", {})
+    any("@lsp.typemod.typeParameter.declaration.rust", { link = "@lw_function_declaration" })
+    any("@lsp.type.typeParameter.rust", { link = "@lw_function_declaration" })
+    any("@lsp.typemod.typeParameter.typeArgument.rust", { link = "@lw_function_declaration" })
     any("LSP_CODE", { link = "LINK_TO" })
     any("LSP_CODE", { link = "LINK_TO" })
 
@@ -300,7 +323,6 @@ M.setup = function()
     any("@lwbash_cmd_sub", { link = "@lwbash_exp" })
     any("@lwbash_ret_success", { fg = green1, bold = false })
     any("@lwbash_ret_failure", { fg = c.red, bold = false })
-
 
     -- Language: c
     -- TODO

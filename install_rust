@@ -38,6 +38,15 @@ inst_can_install() {
     return 0
 }
 
+add_component() {
+    arg_component="${1}"
+
+    if [ -z "$(rustup component list | grep "installed" | grep "${arg_component}")" ]; then
+        echo "installing component ${arg_component}"
+        rustup component add "${arg_component}"
+    fi
+}
+
 inst_install() {
     pacman_install "${pacman_pkg}"
 
@@ -45,6 +54,9 @@ inst_install() {
         echo "installing stable toolchain"
         rustup default stable
     fi
+
+    add_component "rust-analyzer"
+    add_component "rust-src"
 }
 
 inst_can_install_manual() {
