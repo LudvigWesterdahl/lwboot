@@ -57,6 +57,10 @@ inst_install() {
 
     add_component "rust-analyzer"
     add_component "rust-src"
+
+    rustfmt_toml_src="config/rustfmt/rustfmt.toml"
+    rustfmt_toml_dst="${HOME}/.config/rustfmt/rustfmt.toml"
+    replace_and_cp_bak_if_different "${rustfmt_toml_src}" "${rustfmt_toml_dst}"
 }
 
 inst_can_install_manual() {

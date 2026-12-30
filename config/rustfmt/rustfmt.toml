@@ -1,0 +1,10 @@
+# SEE ALSO: https://rust-lang.github.io/rustfmt
+
+# OVERRIDE: 2015
+edition = "2024"
+# OVERRIDE: 2015
+style_edition = "2024"
+# OVERRIDE: Auto
+newline_style = "Unix"
+# OVERRIDE: true
+merge_derives = false

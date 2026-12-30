@@ -52,15 +52,9 @@ inst_can_install() {
 
 inst_install() {
     file_config="rtw89.conf"
-    filepath_src="config/rtw898852ce/${file_config}"
-    filepath_dst="/etc/modprobe.d/${file_config}"
-
-    if [ -e "${filepath_dst}" ] && cmp -s "${filepath_src}" "${filepath_dst}"; then
-        echo "skipped copying same file ${filepath_dst}"
-    else
-        cp_bak "${filepath_dst}"
-        sudo cp -v "${filepath_src}" "${filepath_dst}"
-    fi
+    config_src="config/rtw898852ce/${file_config}"
+    config_dst="/etc/modprobe.d/${file_config}"
+    replace_and_cp_bak_if_different "${config_src}" "${config_dst}"
 }
 
 inst_can_install_manual() {

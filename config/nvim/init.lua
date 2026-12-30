@@ -1483,7 +1483,7 @@ require("lazy").setup({
                     },
                     rustfmt_format = {
                         command = "rustfmt",
-                        args = { "--emit", "stdout", "--edition", "2024" },
+                        args = { "--emit", "stdout" },
                     },
                 },
             })

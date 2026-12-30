@@ -62,6 +62,20 @@ cp_bak() {
     return 0
 }
 
+replace_and_cp_bak_if_different() {
+    arg_file_src="${1}"
+    arg_file_dst="${2}"
+
+    if [ -e "${arg_file_dst}" ] && cmp -s "${arg_file_src}" "${arg_file_dst}"; then
+        return 0
+    fi
+
+    cp_bak "${arg_file_dst}"
+    sudo cp -v "${arg_file_src}" "${arg_file_dst}"
+
+    return 0
+}
+
 mv_bak() {
     arg_file="${1}"
 
